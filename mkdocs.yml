@@ -28,6 +28,7 @@ nav:
       - configs/proxmox.md
       - configs/mcp.md
       - configs/custom-css-js.md
+      - configs/dashboard-layout.md
   - "Widgets":
       - widgets/index.md
       - "Service Widgets":
@@ -166,6 +167,7 @@ nav:
           - widgets/services/spoolman.md
           - widgets/services/sportarr.md
           - widgets/services/stash.md
+          - widgets/services/steam.md
           - widgets/services/stocks.md
           - widgets/services/suwayomi.md
           - widgets/services/swagdashboard.md

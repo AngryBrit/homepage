@@ -33,4 +33,8 @@ describe("sonarr widget config", () => {
 
     expect(queue.map((entry) => entry.episodeId)).toEqual([2, 1]);
   });
+
+  it("maps the health endpoint", () => {
+    expect(widget.mappings.health.endpoint).toBe("health");
+  });
 });

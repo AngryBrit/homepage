@@ -130,6 +130,7 @@ import speedtest from "./speedtest/widget";
 import spoolman from "./spoolman/widget";
 import sportarr from "./sportarr/widget";
 import stash from "./stash/widget";
+import steam from "./steam/widget";
 import stocks from "./stocks/widget";
 import strelaysrv from "./strelaysrv/widget";
 import suwayomi from "./suwayomi/widget";
@@ -299,6 +300,7 @@ const widgets = {
   spoolman,
   sportarr,
   stash,
+  steam,
   stocks,
   strelaysrv,
   swagdashboard,

@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import BookmarksGroup from "components/bookmarks/group";
+import DashboardPage from "components/dashboard/page";
 import ErrorBoundary from "components/errorboundry";
 import QuickLaunch from "components/quicklaunch";
 import ServicesGroup from "components/services/group";
@@ -364,6 +365,31 @@ function Home({ initialSettings }) {
     settings.bookmarksStyle,
     initialSettings.layout,
   ]);
+
+  // fork: opt-in dashboard layout (settings.yaml -> dashboard.enabled)
+  if ((settings.dashboard ?? initialSettings.dashboard)?.enabled) {
+    return (
+      <DashboardPage
+        initialSettings={initialSettings}
+        settings={Object.keys(settings).length ? settings : initialSettings}
+        services={services}
+        bookmarks={bookmarks}
+        widgets={widgets}
+        language={normalizeLanguage(settings.language)}
+        quickLaunch={
+          !quicklaunchDisabled && (
+            <QuickLaunch
+              servicesAndBookmarks={servicesAndBookmarks}
+              searchString={searchString}
+              setSearchString={setSearchString}
+              isOpen={searching}
+              setSearching={setSearching}
+            />
+          )
+        }
+      />
+    );
+  }
 
   return (
     <>

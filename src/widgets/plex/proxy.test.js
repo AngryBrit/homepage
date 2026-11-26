@@ -58,7 +58,7 @@ vi.mock("widgets/widgets", () => ({
   },
 }));
 
-import plexProxyHandler from "./proxy";
+import plexProxyHandler, { mapPlexSessions } from "./proxy";
 
 describe("widgets/plex/proxy", () => {
   beforeEach(() => {
@@ -87,7 +87,39 @@ describe("widgets/plex/proxy", () => {
     await plexProxyHandler(req, res);
 
     expect(res.statusCode).toBe(200);
-    expect(res.body).toEqual({ streams: "2", albums: 30, movies: 10, tv: 20 });
+    expect(res.body).toEqual({ streams: "2", albums: 30, movies: 10, tv: 20, sessions: [] });
     expect(cache.put).toHaveBeenCalled();
+  });
+
+  it("maps now-playing sessions from the sessions container", () => {
+    expect(mapPlexSessions(undefined)).toEqual([]);
+    expect(
+      mapPlexSessions({
+        _attributes: { size: "2" },
+        Video: {
+          _attributes: { type: "episode", title: "Pilot", parentTitle: "Season 1", grandparentTitle: "Show" },
+          User: { _attributes: { title: "alice" } },
+          Player: { _attributes: { state: "playing" } },
+        },
+        Track: [{ _attributes: { type: "track", title: "Song", grandparentTitle: "Artist" } }],
+      }),
+    ).toEqual([
+      {
+        type: "episode",
+        title: "Pilot",
+        parentTitle: "Season 1",
+        grandparentTitle: "Show",
+        user: "alice",
+        state: "playing",
+      },
+      {
+        type: "track",
+        title: "Song",
+        parentTitle: undefined,
+        grandparentTitle: "Artist",
+        user: undefined,
+        state: undefined,
+      },
+    ]);
   });
 });

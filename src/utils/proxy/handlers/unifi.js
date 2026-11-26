@@ -68,6 +68,12 @@ export default function createUnifiProxyHandler({
     widget.prefix = prefix;
     const url = new URL(formatApiCall(api, { endpoint, ...widget }));
     const params = { method: "GET", headers };
+    // internal callers (e.g. widgets/unifi dashboard endpoints) may POST a JSON body
+    if (req.unifiRequest?.body) {
+      params.method = req.unifiRequest.method ?? "POST";
+      params.body = JSON.stringify(req.unifiRequest.body);
+      headers["Content-Type"] = "application/json";
+    }
     setCookieHeader(url, params);
 
     let [status, contentType, data, responseHeaders] = await httpProxy(url, params);

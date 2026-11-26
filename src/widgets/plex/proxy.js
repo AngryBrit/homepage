@@ -61,6 +61,23 @@ async function fetchFromPlexAPI(endpoint, widget) {
   }
 }
 
+// Minimal now-playing info from /status/sessions (xml-js compact form).
+export function mapPlexSessions(container) {
+  if (!container) return [];
+  const items = [container.Video, container.Track, container.Metadata].flatMap((item) => (item ? [].concat(item) : []));
+  return items.map((item) => {
+    const attributes = item._attributes ?? {};
+    return {
+      type: attributes.type,
+      title: attributes.title,
+      parentTitle: attributes.parentTitle,
+      grandparentTitle: attributes.grandparentTitle,
+      user: item.User?._attributes?.title,
+      state: item.Player?._attributes?.state,
+    };
+  });
+}
+
 export default async function plexProxyHandler(req, res) {
   const widget = await getWidget(req);
 
@@ -72,6 +89,7 @@ export default async function plexProxyHandler(req, res) {
 
   logger.debug("Getting streams from Plex API");
   let streams;
+  let sessions = [];
   let [status, apiData] = await fetchFromPlexAPI("/status/sessions", widget);
 
   if (status !== 200) {
@@ -82,6 +100,7 @@ export default async function plexProxyHandler(req, res) {
 
   if (apiData && apiData.MediaContainer) {
     streams = apiData.MediaContainer._attributes.size;
+    sessions = mapPlexSessions(apiData.MediaContainer);
   }
 
   let libraries = cache.get(`${librariesCacheKey}.${service}.${index}`);
@@ -132,6 +151,7 @@ export default async function plexProxyHandler(req, res) {
     albums,
     movies,
     tv,
+    sessions,
   };
 
   return res.status(status).send(data);

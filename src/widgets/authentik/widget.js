@@ -17,6 +17,13 @@ const widget = {
     datav2: {
       endpoint: "events/events/volume/?actions=login&actions=login_failed&actions=authorize_application&history_days=1",
     },
+    // used by the dashboard card
+    version: {
+      endpoint: "admin/version/",
+    },
+    outposts: {
+      endpoint: "outposts/instances/?page_size=1",
+    },
   },
 };
 

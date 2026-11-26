@@ -140,6 +140,7 @@ const components = {
   spoolman: dynamic(() => import("./spoolman/component")),
   sportarr: dynamic(() => import("./sportarr/component")),
   stash: dynamic(() => import("./stash/component")),
+  steam: dynamic(() => import("./steam/component")),
   stocks: dynamic(() => import("./stocks/component")),
   strelaysrv: dynamic(() => import("./strelaysrv/component")),
   swagdashboard: dynamic(() => import("./swagdashboard/component")),

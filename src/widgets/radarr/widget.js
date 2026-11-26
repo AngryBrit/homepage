@@ -59,6 +59,27 @@ const widget = {
             return 0;
           }),
     },
+    // Queue records with import problems, kept separate so the classic
+    // queue/details shape stays unchanged.
+    "queue/issues": {
+      endpoint: "queue/details",
+      map: (data) => {
+        const queue = asJson(data);
+        if (!Array.isArray(queue)) return [];
+        return queue
+          .filter((entry) => ["warning", "error"].includes(entry.trackedDownloadStatus))
+          .map((entry) => ({
+            id: entry.id,
+            movieId: entry.movieId,
+            title: entry.title,
+            trackedDownloadStatus: entry.trackedDownloadStatus,
+            message: entry.statusMessages?.[0]?.messages?.[0] ?? entry.statusMessages?.[0]?.title ?? null,
+          }));
+      },
+    },
+    health: {
+      endpoint: "health",
+    },
     calendar: {
       endpoint: "calendar",
       params: ["start", "end", "unmonitored"],

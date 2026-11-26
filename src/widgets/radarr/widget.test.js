@@ -56,4 +56,44 @@ describe("radarr widget config", () => {
       ],
     });
   });
+
+  it("maps queue items with import problems to their first status message", () => {
+    const issues = widget.mappings["queue/issues"].map(
+      Buffer.from(
+        JSON.stringify([
+          { id: 1, movieId: 7, title: "Ok.Release", trackedDownloadStatus: "ok", statusMessages: [] },
+          {
+            id: 2,
+            movieId: 8,
+            title: "Stuck.Release",
+            trackedDownloadStatus: "warning",
+            statusMessages: [{ title: "Stuck.Release", messages: ["No files found are eligible for import"] }],
+          },
+          {
+            id: 3,
+            movieId: 9,
+            title: "Bad.Release",
+            trackedDownloadStatus: "error",
+            statusMessages: [{ title: "Failed" }],
+          },
+        ]),
+      ),
+    );
+
+    expect(issues).toEqual([
+      {
+        id: 2,
+        movieId: 8,
+        title: "Stuck.Release",
+        trackedDownloadStatus: "warning",
+        message: "No files found are eligible for import",
+      },
+      { id: 3, movieId: 9, title: "Bad.Release", trackedDownloadStatus: "error", message: "Failed" },
+    ]);
+  });
+
+  it("adds a health mapping without changing the queue/details endpoint", () => {
+    expect(widget.mappings.health.endpoint).toBe("health");
+    expect(widget.mappings["queue/issues"].endpoint).toBe("queue/details");
+  });
 });

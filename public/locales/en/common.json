@@ -1305,5 +1305,193 @@
     },
     "feed": {
         "noItems": "No items"
+    },
+    "steam": {
+        "status": "Status",
+        "playing": "Playing",
+        "games": "Games (2 wk)",
+        "hours": "Hours (2 wk)",
+        "nothing": "Nothing",
+        "offline": "Offline",
+        "online": "Online",
+        "busy": "Busy",
+        "away": "Away",
+        "snooze": "Snooze",
+        "trade": "Looking to trade",
+        "play": "Looking to play"
+    },
+    "dashboard": {
+        "status": {
+            "online": "Online",
+            "attention": "Attention",
+            "offline": "Offline",
+            "unknown": "Checking"
+        },
+        "error": "Error",
+        "unreachable": "Can't reach the service",
+        "toggleTheme": "Switch light or dark theme",
+        "allClear": "All clear",
+        "needsAttention": "Needs attention",
+        "servicesOnline": "Services online",
+        "offline": "Offline",
+        "updated": "Updated {{time}}",
+        "units": {
+            "ms": "ms"
+        },
+        "health": {
+            "latency": "Latency",
+            "status": "Status",
+            "uptime": "Uptime",
+            "uptimeHint": "Share of checks that succeeded since this page was opened",
+            "container": "Container {{state}}"
+        },
+        "apps": {
+            "title": "Running apps",
+            "subtitle": "{{source}} · refreshes every {{seconds}} s",
+            "running_one": "{{count}} running",
+            "running_other": "{{count}} running",
+            "updates_one": "{{count}} update available",
+            "updates_other": "{{count}} updates available",
+            "totals": "CPU {{cpu}}% · RAM {{mem}}",
+            "updateAvailable": "Update available",
+            "upToDate": "Up to date",
+            "stopped": "Stopped but set to autostart: {{names}}",
+            "app": "App",
+            "status": "Status",
+            "cpu": "CPU (of host)",
+            "memory": "Memory",
+            "network": "Network",
+            "version": "Version",
+            "stateRunning": "Running"
+        },
+        "cards": {
+            "unraid": {
+                "storage": "Storage",
+                "arrayUsage": "Array · {{used}} of {{total}} used",
+                "ofTotal": "{{used}} of {{total}}",
+                "ofTotalUsed": "{{used}} of {{total}} used",
+                "system": "System",
+                "alertsTitle": "Alerts",
+                "noAlerts": "No unread warnings or alerts",
+                "appUpdates": "App updates",
+                "allUpToDate": "All containers up to date",
+                "memory": "Memory",
+                "uptime": "Uptime",
+                "sinceReboot": "Since last reboot",
+                "days": "{{value}} days",
+                "diskProblems_one": "{{count}} disk needs attention",
+                "diskProblems_other": "{{count}} disks need attention",
+                "alerts_one": "{{count}} unread alert",
+                "alerts_other": "{{count}} unread alerts",
+                "arrayFull": "Array {{percent}}% full",
+                "poolFull": "{{pool}} {{percent}}% full",
+                "updates_one": "{{count}} app update",
+                "updates_other": "{{count}} app updates"
+            },
+            "unifi": {
+                "topClients": "Top clients",
+                "last24h": "Last 24 hours",
+                "thisSession": "Since connected",
+                "clientsUnavailable": "Client data isn't available",
+                "noClients": "No client traffic yet",
+                "wanDown": "WAN is down",
+                "subsystemProblem": "{{name}} reports a problem",
+                "now": "Now · every 30 s",
+                "peak5min": "Peak (5-min avg)",
+                "peakHourly": "Peak (hourly avg)",
+                "peakDaily": "Peak (daily avg)",
+                "wan": "WAN",
+                "days": "{{value}} days",
+                "clients": "Clients",
+                "clientSplit": "{{wired}} wired · {{wireless}} Wi-Fi",
+                "chartType": "Chart type",
+                "line": "Line chart",
+                "bars": "Bar chart",
+                "download": "Download",
+                "upload": "Upload",
+                "range": "Time range",
+                "hours24": "24 hours",
+                "days7": "7 days",
+                "hourlyAverages": "Mbps, hourly averages",
+                "dailyAverages": "Mbps, daily averages",
+                "trafficUnavailable": "Traffic history isn't available from this controller",
+                "up": "Up",
+                "down": "Down"
+            },
+            "steam": {
+                "lastTwoWeeks": "Last 2 weeks",
+                "noGames": "Nothing played in the last 2 weeks",
+                "notInGame": "not in game",
+                "playingGame": "playing {{game}}",
+                "noPlayer": "Steam ID not found",
+                "hoursMinutes": "{{h}}h {{m}}m",
+                "minutes": "{{m}}m"
+            },
+            "jellyfin": {
+                "streams": "Streams"
+            },
+            "torrent": {
+                "downloading": "Downloading",
+                "seeding": "Seeding",
+                "errored": "{{count}} errored",
+                "stalled": "{{count}} stalled"
+            },
+            "sonarr": {
+                "healthy": "No health issues",
+                "more_one": "+{{count}} more issue",
+                "more_other": "+{{count}} more issues"
+            },
+            "radarr": {
+                "healthy": "No health issues",
+                "more_one": "+{{count}} more issue",
+                "more_other": "+{{count}} more issues"
+            },
+            "prowlarr": {
+                "enabled": "Enabled",
+                "failing": "Failing",
+                "allHealthy": "All indexers healthy",
+                "failingIndexers_one": "Failing indexer: {{names}}",
+                "failingIndexers_other": "{{count}} failing indexers: {{names}}"
+            },
+            "seerr": {
+                "pendingApproval_one": "{{count}} request waiting for approval",
+                "pendingApproval_other": "{{count}} requests waiting for approval"
+            },
+            "authentik": {
+                "sso": "SSO",
+                "outposts": "Outposts",
+                "failed": "Failed",
+                "updateAvailable": "Update available: {{version}}",
+                "updateAvailableNoVersion": "Update available",
+                "outpostsOutdated": "Outposts need updating"
+            },
+            "cloudflared": {
+                "tunnel": "Tunnel",
+                "edges": "Edges",
+                "colos": "Colos",
+                "edgeConnections_one": "{{count}} edge connection",
+                "edgeConnections_other": "{{count}} edge connections",
+                "state": {
+                    "healthy": "Healthy",
+                    "degraded": "Degraded",
+                    "down": "Down",
+                    "inactive": "Inactive"
+                }
+            },
+            "homeassistant": {
+                "httpCheck": "HTTP check"
+            },
+            "yourspotify": {
+                "listened": "Listened",
+                "hoursUnit": "h",
+                "range": {
+                    "day": "Last 24 hours",
+                    "week": "Last 7 days",
+                    "month": "Last 30 days",
+                    "year": "Last 12 months",
+                    "all": "All time"
+                }
+            }
+        }
     }
 }

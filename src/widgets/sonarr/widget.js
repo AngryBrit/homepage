@@ -58,6 +58,9 @@ const widget = {
             return 0;
           }),
     },
+    health: {
+      endpoint: "health",
+    },
     calendar: {
       endpoint: "calendar",
       params: ["start", "end", "unmonitored", "includeSeries", "includeEpisodeFile", "includeEpisodeImages"],

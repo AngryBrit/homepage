@@ -11,6 +11,9 @@ const widget = {
     indexerstats: {
       endpoint: "indexerstats",
     },
+    indexerstatus: {
+      endpoint: "indexerstatus",
+    },
   },
 };
 

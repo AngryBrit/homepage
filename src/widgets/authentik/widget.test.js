@@ -9,5 +9,7 @@ describe("authentik widget config", () => {
     expectWidgetConfigShape(widget);
     expect(widget.api).toContain("/api/v3/");
     expect(widget.mappings?.users?.endpoint).toContain("core/users");
+    expect(widget.mappings?.version?.endpoint).toBe("admin/version/");
+    expect(widget.mappings?.outposts?.endpoint).toContain("outposts/instances/");
   });
 });

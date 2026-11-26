@@ -1,0 +1,105 @@
+/*
+  Tokens for the opt-in dashboard layout (settings.yaml -> dashboard.enabled).
+  Scoped to .dash so the default homepage look is untouched.
+*/
+.dash {
+  --dash-bg: #f3f5fa;
+  --dash-card: #ffffff;
+  --dash-card-border: #e2e7f0;
+  --dash-tile: #f1f4f9;
+  --dash-tile-hover: #e8edf5;
+  --dash-track: #dfe5ee;
+  --dash-text: #0f172a;
+  --dash-muted: #5b6578;
+  --dash-faint: #8a94a6;
+  --dash-accent: #2f62ea;
+  --dash-accent-text: #ffffff;
+  --dash-ok: #10b981;
+  --dash-warn: #d99a06;
+  --dash-bad: #e5484d;
+  --dash-info: #2f62ea;
+  --dash-down: #2bb3d9;
+  --dash-up: #9b7ff0;
+  --dash-grid: #e7ebf2;
+}
+
+.dark .dash {
+  --dash-bg: #0a1020;
+  --dash-card: #0f172a;
+  --dash-card-border: #1b2540;
+  --dash-tile: #172036;
+  --dash-tile-hover: #1d2843;
+  --dash-track: #24304d;
+  --dash-text: #e7ecf5;
+  --dash-muted: #8d99b0;
+  --dash-faint: #637089;
+  --dash-accent: #3a66f0;
+  --dash-accent-text: #ffffff;
+  --dash-ok: #34d399;
+  --dash-warn: #fbbf24;
+  --dash-bad: #fb7185;
+  --dash-info: #60a5fa;
+  --dash-down: #4cc3e6;
+  --dash-up: #b48cf6;
+  --dash-grid: #1a2440;
+}
+
+.dash {
+  background-color: var(--dash-bg);
+  color: var(--dash-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Briefly ring a card after jumping to it from the "Needs attention" list */
+.dash .dash-flash {
+  box-shadow: 0 0 0 2px var(--dash-accent);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Classic widget error (fallback cards): match the dashboard's note style */
+.dash .dash-widget-blocks details {
+  padding: 0;
+}
+
+.dash .dash-widget-blocks details > summary {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--dash-card-border);
+  border-left: 3px solid var(--dash-bad);
+  border-radius: 0.5rem;
+  background: var(--dash-card);
+  color: var(--dash-text);
+}
+
+.dash .dash-widget-blocks details > summary > div {
+  justify-content: flex-start;
+  font-weight: 400;
+}
+
+/* Existing widget blocks rendered inside a dashboard card (fallback cards) */
+.dash .service-container {
+  gap: 0.5rem;
+}
+
+.dash .service-block {
+  margin: 0;
+  border-radius: 0.5rem;
+  background-color: var(--dash-tile);
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+}
+
+.dash .service-block-value {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dash-text);
+}
+
+.dash .service-block-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--dash-muted);
+}
